@@ -16,7 +16,7 @@
 1. `develop-skill`：从真实工作方法开发一个自包含、可移动的 Skill Package。
 2. `review-skill`：评审已有 Skill，默认只读；用户明确授权时实施最小修订。
 
-`writing-great-skills` 保持上游正文不变，作为用户主动调用的设计参考。两个新 Skill 不在运行时依赖它或其他兄弟 Skill。
+`writing-great-skills` 保持上游正文不变，作为用户主动调用的独立设计参考。`develop-skill` 同时原样内嵌其社区正文与 Glossary，再追加 Forge/Perplexity 生产流程；自动完整性测试防止内嵌基础与固定快照漂移。生成的目标 Skill Package 不依赖 `develop-skill`、`writing-great-skills` 或其他兄弟 Skill。
 
 Skill Package 的成功交付状态为 `skill-package-ready`。它至少包含 `SKILL.md` 和 `agents/openai.yaml`，只在行为契约证明必要时包含 `scripts/`、`references/` 或 `assets/`。Package 被整体移动后仍应独立工作。
 
@@ -49,6 +49,6 @@ Skill Package 的成功交付状态为 `skill-package-ready`。它至少包含 `
 
 基础设施复杂度和未知运行时契约超过首期核心价值验证所需范围。
 
-### 让新 Skills 运行时读取 `writing-great-skills`
+### 让新 Skills 通过兄弟路径运行时读取 `writing-great-skills`
 
-这会破坏 Skill Package 的自包含性，并使运行结果依赖兄弟 Skill 的可见性和安装布局。
+这会使运行结果依赖兄弟 Skill 的可见性和安装布局。`develop-skill` 改为受控内嵌完整社区基础；目标 Package 仍保持自包含。

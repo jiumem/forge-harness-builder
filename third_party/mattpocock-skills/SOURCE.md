@@ -10,6 +10,8 @@
 ```text
 skills/productivity/writing-great-skills
   -> plugins/harness-builder/skills/writing-great-skills
+  -> plugins/harness-builder/skills/develop-skill
+     （SKILL.md 社区基础区块与 GLOSSARY.md）
 
 skills/productivity/teach
   -> plugins/learning-harness/skills/teach
@@ -24,3 +26,5 @@ skills/productivity/teach
 - 使用 `policy.allow_implicit_invocation: false` 保持显式调用语义。
 
 Skill 正文和上游参考文件不做内容改写。
+
+`develop-skill` 额外完整内嵌 `writing-great-skills` 正文和 `GLOSSARY.md`，然后在 Vendored 区块之后追加 Forge 自有生产工作流。完整性测试保证内嵌基础与本快照一致。

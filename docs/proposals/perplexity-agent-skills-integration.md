@@ -61,7 +61,7 @@ Forge 应保留这两个层次，而不是把它们合并成一个不断膨胀�
 
 `plugins/harness-builder/skills/writing-great-skills/` 当前是带明确来源和最小 Codex 元数据适配的上游副本。第一阶段不把 Perplexity 内容直接写入该 Skill。
 
-Forge 自有方法应进入新的项目文档、Eval 契约和 Workflow Skills。未来如果确实需要修改 `writing-great-skills`，应单独裁决，并在来源说明和更新日志中记录差异。
+Forge 自有方法应进入新的项目文档、Eval 契约和 Workflow Skills。独立 `writing-great-skills` 保持不变；`develop-skill` 通过受控 Vendoring 完整内嵌其正文与 Glossary，再在明确边界之后追加 Forge/Perplexity 流程。完整性测试确保社区区块仍与固定上游快照一致。
 
 ### 3.3 验证案例先于正式行为
 
@@ -83,6 +83,7 @@ Skill 正文应从最小有效规则开始。新增 Gotcha、分支、脚本或 
 观察真实需求或失败
   -> 建立无 Skill 基线
   -> 判断 Skill 是否必要
+  -> 从资料、仓库和执行证据提取工作契约
   -> 建立 Hero Queries 与相邻负例
   -> 设计 Invocation 边界
   -> 编写最小有效正文
@@ -119,7 +120,9 @@ Skill 的起点应是可描述的问题，而不是一个听起来合理的能�
 
 完成条件：记录基线输入、观察结果和创建或拒绝 Skill 的理由。
 
-### 4.3 先定义验证案例
+### 4.3 提取有来源的工作契约并定义验证案例
+
+在写 Skill 前，先从用户陈述、项目资料、仓库行为、历史失败和安全的只读执行中提取真实方法。契约至少覆盖入口、参与者、权限、状态转换、分支依据、输出、副作用、持久化、错误恢复和验收结果。高影响规则必须带来源；会改变权限、破坏性副作用、核心分支或验收结果的事实缺失时，应进入 `blocked`，不得由 Agent 补写猜测。
 
 正式编写 Skill 前，至少定义：
 
@@ -244,7 +247,7 @@ Perplexity 方法可以映射到初始架构中的候选能力，但不应机械
 首期顶层 Workflow Skill 为 `develop-skill`，负责：
 
 ```text
-必要性判断 -> 验证案例 -> Invocation -> 正文与目录 -> 静态验证 -> Skill Package Ready
+必要性判断 -> 有来源的工作契约 -> 验证案例 -> Invocation -> 正文与目录 -> 静态验证 -> Skill Package Ready
 ```
 
 `develop-skill` 是 User-invoked，并通过 `agents/openai.yaml` 禁止隐式调用。它确保一次运行从输入意图推进到自包含 Skill Package，或返回 `not-needed`、`blocked`、`draft` 等正式状态。
@@ -365,7 +368,7 @@ Forge 的协调方式是：
 - `scaffold-harness` 和 `evolve-skill` 不作为首期独立入口。
 - `evaluate-skill` 和通用 Agent Eval Harness 延期至 Issue #1。
 - 首期不制定 Perplexity Token 预算、模型矩阵或 Precision/Recall 门槛。
-- `writing-great-skills` 保持上游正文不变，新 Skills 不运行时依赖它。
+- 独立 `writing-great-skills` 保持上游正文不变；`develop-skill` 受控内嵌其完整社区基础，但生成的目标 Package 不运行时依赖任何兄弟 Skill。
 
 ## 11. 首期接受条件
 

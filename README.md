@@ -11,7 +11,7 @@ Forge Harness Builder 是一个面向 Codex Harness 设计、验证与长期演�
 
 第一版以 Matt Pocock 的公开 Skills 仓库为可运行基线：`harness-builder` 引入 `writing-great-skills`，`learning-harness` 引入 `teach`。完整原样快照保存在 `third_party/mattpocock-skills/`；插件副本仅将 Claude 的 User-invoked Frontmatter 转换为 Codex `agents/openai.yaml`，正文和上游参考文件保持不变。
 
-在该基线之上，`harness-builder` 已开始提供 Forge 自有能力：`develop-skill` 从真实工作方法交付自包含 Skill Package，`review-skill` 评审并按明确授权优化已有 Skill。
+在该基线之上，`harness-builder` 已开始提供 Forge 自有能力：`develop-skill` 完整内嵌 `writing-great-skills` 的社区设计基础，并叠加 Perplexity 启发的生产工作流，从真实工作方法交付自包含 Skill Package；`review-skill` 评审并按明确授权优化已有 Skill。
 
 ## 当前状态
 

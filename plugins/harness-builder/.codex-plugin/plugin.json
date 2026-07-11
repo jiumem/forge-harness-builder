@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "Harness Builder",
     "shortDescription": "Build and evaluate predictable Codex harnesses",
-    "longDescription": "A focused toolkit for developing self-contained Codex Skill packages from real workflows and reviewing existing Skills with actionable, evidence-backed findings.",
+    "longDescription": "A focused toolkit that combines a community-tested Skill design foundation with a production workflow for developing self-contained Codex Skill packages and reviewing existing Skills with actionable findings.",
     "developerName": "Forgeloop",
     "category": "Productivity",
     "capabilities": [
