@@ -1,0 +1,34 @@
+{
+  "name": "harness-builder",
+  "version": "0.1.0",
+  "description": "Design, scaffold, review, and evaluate reusable Codex harnesses and skills.",
+  "author": {
+    "name": "Forgeloop"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "harness",
+    "skills",
+    "evaluation",
+    "authoring"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Harness Builder",
+    "shortDescription": "Build and evaluate predictable Codex harnesses",
+    "longDescription": "A development toolkit for designing, scaffolding, reviewing, and behaviorally evaluating reusable Codex skills and harnesses.",
+    "developerName": "Forgeloop",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Review this Skill for predictable invocation and execution.",
+      "Scaffold a new Harness from this workflow idea.",
+      "Build invocation and behavior evals for this Skill."
+    ],
+    "brandColor": "#7C3AED"
+  }
+}

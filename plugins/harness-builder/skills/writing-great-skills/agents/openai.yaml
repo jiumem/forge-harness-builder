@@ -1,0 +1,6 @@
+interface:
+  display_name: "Writing Great Skills"
+  short_description: "Design and review predictable Codex skills"
+  default_prompt: "Use $writing-great-skills to review this Skill for predictable invocation and execution."
+policy:
+  allow_implicit_invocation: false

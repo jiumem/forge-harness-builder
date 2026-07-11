@@ -1,0 +1,34 @@
+{
+  "name": "learning-harness",
+  "version": "0.1.0",
+  "description": "Run a stateful, evidence-based learning journey across multiple Codex sessions.",
+  "author": {
+    "name": "Forgeloop"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "learning",
+    "teaching",
+    "lessons",
+    "retention"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learning Harness",
+    "shortDescription": "Build durable skills through stateful lessons",
+    "longDescription": "A stateful teaching harness that grounds lessons in a concrete mission, trusted sources, interactive practice, and evidence of durable learning.",
+    "developerName": "Forgeloop",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create a learning workspace for this real-world goal.",
+      "Teach me the next lesson in my current learning mission.",
+      "Review my progress and choose the next useful challenge."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

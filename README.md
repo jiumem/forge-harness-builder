@@ -1,0 +1,44 @@
+# Forge Harness Builder
+
+Forge Harness Builder 是一个面向 Codex Harness 设计、验证与长期演进的独立项目。
+
+项目首期包含两个彼此独立发布的插件：
+
+- `harness-builder`：设计、搭建、评审和评估 Codex Skills 与 Harnesses。
+- `learning-harness`：围绕真实学习目标运行跨会话、可持续的教学闭环。
+
+本仓库不承担软件工程专项交付。编码需求的澄清、Spec、Ticket、Coder、Reviewer 和修复循环仍属于独立的 Forgeloop 项目。
+
+第一版以 Matt Pocock 的公开 Skills 仓库为可运行基线：`harness-builder` 引入 `writing-great-skills`，`learning-harness` 引入 `teach`。完整原样快照保存在 `third_party/mattpocock-skills/`；插件副本仅将 Claude 的 User-invoked Frontmatter 转换为 Codex `agents/openai.yaml`，正文和上游参考文件保持不变。后续改造会在保留来源、许可证和差异记录的前提下独立演进。
+
+## 当前状态
+
+当前已完成插件骨架、初始架构提案和两项上游 Skill 的第一版导入；尚未创建 Marketplace、安装记录或远程 GitHub 仓库。
+
+初始讨论稿见 [`docs/proposals/initial-architecture.md`](docs/proposals/initial-architecture.md)。
+
+## 目录
+
+```text
+plugins/
+  harness-builder/
+  learning-harness/
+tooling/
+  scripts/
+  evals/
+  fixtures/
+labs/
+```
+
+所有长期术语应进入 `CONTEXT.md`；难以撤销且具有真实权衡的项目决策应按“一项决策一个文件”写入 `docs/adr/`。
+
+## 上游引用与致谢
+
+本项目第一版直接引用并复制了 [Matt Pocock 的 `mattpocock/skills`](https://github.com/mattpocock/skills) 中以下源码：
+
+- [`writing-great-skills`](https://github.com/mattpocock/skills/tree/391a2701dd948f94f56a39f7533f8eea9a859c87/skills/productivity/writing-great-skills)
+- [`teach`](https://github.com/mattpocock/skills/tree/391a2701dd948f94f56a39f7533f8eea9a859c87/skills/productivity/teach)
+
+固定上游 Commit：[`391a2701dd948f94f56a39f7533f8eea9a859c87`](https://github.com/mattpocock/skills/commit/391a2701dd948f94f56a39f7533f8eea9a859c87)。
+
+衷心感谢 [Matt Pocock](https://github.com/mattpocock) 将这些经过真实工程实践打磨的 Skills 以 MIT License 开源。第一版的完整原样快照与该 Commit 对应源码一致；插件运行副本只包含明确记录的 Codex 元数据适配。完整来源和许可说明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`third_party/mattpocock-skills/LICENSE`](third_party/mattpocock-skills/LICENSE)。
