@@ -30,7 +30,6 @@ plugins/
       review-skill/
   learning-harness/
 tooling/
-  scripts/
   evals/
   fixtures/
 labs/

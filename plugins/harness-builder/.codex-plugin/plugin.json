@@ -10,13 +10,13 @@
     "codex",
     "harness",
     "skills",
-    "evaluation",
+    "review",
     "authoring"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Harness Builder",
-    "shortDescription": "Build and evaluate predictable Codex harnesses",
+    "shortDescription": "Develop and review portable Codex Skill packages",
     "longDescription": "A focused toolkit that combines a community-tested Skill design foundation with a production workflow for developing self-contained Codex Skill packages and reviewing existing Skills with actionable findings.",
     "developerName": "Forgeloop",
     "category": "Productivity",

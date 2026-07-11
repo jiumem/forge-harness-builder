@@ -26,4 +26,4 @@ skills/productivity/teach
 
 Skill 正文和上游参考文件不做内容改写。
 
-`develop-skill` 完整内嵌 `writing-great-skills` 正文和 `GLOSSARY.md`，然后在 Vendored 区块之后追加 Forge 自有生产工作流。完整性测试保证内嵌基础与本快照一致；不再保留独立 `writing-great-skills` 运行副本。
+`develop-skill` 完整内嵌 `writing-great-skills` 正文和 `GLOSSARY.md`，然后在 Vendored 区块之后追加 Forge 自有生产工作流。固定上游快照作为内嵌基础的差异核对基准；不再保留独立 `writing-great-skills` 运行副本。

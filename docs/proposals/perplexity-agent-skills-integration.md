@@ -46,7 +46,7 @@ Forge Workflow
 
 ### 3.1 社区基础
 
-`develop-skill/SKILL.md` 通过明确 Vendored 边界原样内嵌 `writing-great-skills` 正文，`GLOSSARY.md` 保持字节一致。完整性测试比较固定上游快照和内嵌内容，防止静默漂移。社区基础被完整吸收后，不再保留独立 `writing-great-skills` 运行 Skill。
+`develop-skill/SKILL.md` 通过明确 Vendored 边界原样内嵌 `writing-great-skills` 正文，`GLOSSARY.md` 保持字节一致。固定上游快照作为差异核对基准；修改内嵌社区基础时，应同步核对快照并记录差异。社区基础被完整吸收后，不再保留独立 `writing-great-skills` 运行 Skill。
 
 ### 3.2 Perplexity 生产经验
 

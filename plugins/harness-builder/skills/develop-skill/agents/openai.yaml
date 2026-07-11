@@ -3,4 +3,4 @@ interface:
   short_description: "Build portable Skill Packages from real workflows"
   default_prompt: "Use $develop-skill to turn this real workflow into a self-contained, portable Skill Package."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
