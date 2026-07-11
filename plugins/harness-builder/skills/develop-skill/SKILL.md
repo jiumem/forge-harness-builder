@@ -1,6 +1,6 @@
 ---
 name: develop-skill
-description: 将已经明确的真实工作方法从零开发为自包含、可移动的 Codex Skill 文件 Package。仅在用户明确要求新建或开发一个不存在的 Skill，或把工作流沉淀为 Skill 目录时使用；已有 Skill 的评审、修订和优化不属于此 Skill。
+description: 将已经明确的真实工作方法从零开发为自包含、可移动的 Skill 文件 Package。仅在用户明确要求新建或开发一个不存在的 Skill，或把工作流沉淀为 Skill 目录时使用；已有 Skill 的评审、修订和优化不属于此 Skill。
 ---
 
 <!-- BEGIN VENDORED WRITING-GREAT-SKILLS BODY -->
@@ -85,12 +85,12 @@ Use these to diagnose issues the user may be having with the skill.
 
 # Forge Skill Package Development
 
-以上社区基础提供设计判断。开发或验证 Skill 时，再阅读 [Perplexity Skill 生产实践](references/perplexity-skill-practices.md)，将其中的落地经验作为质量标准，而不是机械检查表。
+以上社区基础提供设计判断。开发或验证 Skill 时，再阅读 [Skill 生产实践](references/skill-production-practices.md)，将其中的落地经验作为质量标准，而不是机械检查表。
 
 ## 基本流程
 
 1. 理解用户要沉淀的真实工作方法，检查当前 Workspace 中的资料、示例和已有约定，只补充默认 Agent 缺少的知识与判断。
-2. 结合社区基础与 Perplexity 实践设计 Invocation、正文和必要资源。生成 Codex Skill 时，`SKILL.md` Frontmatter 使用 `name` 与 `description`，调用策略放在 `agents/openai.yaml`。
+2. 结合社区基础与生产实践设计 Invocation、正文和必要资源。`SKILL.md` Frontmatter 使用 `name` 与 `description`，调用策略放在 `agents/openai.yaml`。
 3. 在系统临时目录中完成整个 Package；只创建实际需要的 `scripts/`、`references/` 或 `assets/`。如果目标 Package 自带脚本，交付前实际运行它们。
 4. 使用当前环境提供的权威 Skill Validator；若环境没有 Validator，就检查名称与目录一致性、Frontmatter、`agents/openai.yaml`、本地链接和 Package 自包含性。
 5. 将完成的目录交付到 `<current-workspace>/<skill-name>/`。目标已存在时不得覆盖，除非用户明确授权；成功交付后清理临时目录。

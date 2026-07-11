@@ -53,7 +53,7 @@ Forge Workflow
 Perplexity 经验进入：
 
 ```text
-develop-skill/references/perplexity-skill-practices.md
+develop-skill/references/skill-production-practices.md
 ```
 
 Reference 使用中文归纳质量标准，不复制文章正文。它提供判断工具，不建立必须逐项执行的固定状态机。
@@ -71,7 +71,7 @@ develop-skill/
 ├── agents/
 │   └── openai.yaml
 └── references/
-    └── perplexity-skill-practices.md
+    └── skill-production-practices.md
 ```
 
 不保留自研 `init_skill.py` 和 `validate_skill.py`：

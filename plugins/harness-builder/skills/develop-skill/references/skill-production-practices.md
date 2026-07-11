@@ -1,6 +1,6 @@
-# Perplexity Skill 生产实践
+# Skill 生产实践
 
-本文归纳 Perplexity 在生产环境中设计、改进和维护 Agent Skills 的经验，用于补充 `writing-great-skills` 的底层设计语言。它是判断标准，不是要求逐项执行的固定流程。
+本文归纳生产环境中设计、改进和维护 Agent Skills 的经验，用于补充 `writing-great-skills` 的底层设计语言。它是判断标准，不是要求逐项执行的固定流程。
 
 ## 先判断是否值得成为 Skill
 
@@ -32,7 +32,9 @@ Description 的核心问题是“用户在什么情况下需要加载它”，�
 - 新 Skill 是否与现有 Skills 竞争或产生误加载。
 - 每个词是否值得长期进入 Skill 索引上下文。
 
-Perplexity 建议从少量真实正例、相邻负例和已知失败开始，并将约 50 个英文词视为 Description 的压缩提醒。它不是 Codex 的硬格式限制。
+对 Model-invoked Skill，优先以 `Load when...` 开头；中文 Skill 可以使用等价的“当用户……时加载或使用”。这是路由写作模板，不是平台 Schema 的强制句式。User-invoked Skill 可以使用简短、面向用户的 Description。
+
+从少量真实正例、相邻负例和已知失败开始，并将约 50 个英文词视为 Description 的压缩提醒，而不是平台硬格式限制。
 
 Description 的小改动也可能改变整个 Skill 生态的路由行为。修改它时，应重新检查目标请求和相邻请求，而不能把它当作普通文案调整。
 
@@ -58,15 +60,15 @@ Gotchas 应从真实失败中生长。Agent 失败、误加载、漏加载或系
 - 真实 Agent 执行用于观察端到端行为。
 - 跨模型稳定性需要独立、重复的 Eval，不能从单次成功推断。
 
-首期 Forge 工作流不把通用 Agent Eval 当作交付前置条件，但必须诚实报告实际运行过什么以及哪些行为仍未验证。
+当前工作流不把通用 Agent Eval 当作交付前置条件，但必须诚实报告实际运行过什么以及哪些行为仍未验证。
 
 维护时优先依据新失败追加或修订 Gotcha。涉及 Description 的变化需要重新检查路由边界；系统提示或平台契约变化时，还要检查重复和竞争。
 
-## Codex 适配边界
+## 运行时适配边界
 
-Perplexity Computer 使用的 `depends:`、Frontmatter stripping、自动复制沙箱和 `config.json` 属于其运行时设计，不自动构成 Codex 契约。
+不同 Agent 系统可能使用 `depends:`、Frontmatter stripping、自动复制沙箱或 `config.json` 等机制。来源系统中的实现细节不自动构成当前平台契约。
 
-Forge 生成 Codex Skill 时遵循当前 Codex 环境提供的元数据和验证能力：
+生成 Skill 时遵循当前运行环境提供的元数据和验证能力：
 
 - `SKILL.md` 使用 `name` 与 `description` 作为核心 Frontmatter。
 - 产品界面和调用策略放在 `agents/openai.yaml`。
@@ -77,4 +79,4 @@ Forge 生成 Codex Skill 时遵循当前 Codex 环境提供的元数据和验证
 
 - Perplexity Research：[《Designing, Refining, and Maintaining Agent Skills at Perplexity》](https://research.perplexity.ai/articles/designing-refining-and-maintaining-agent-skills-at-perplexity)，发布于 2026-05-01。
 
-本文为面向 Forge 与 Codex 的中文归纳，不复制文章正文，也不把 Perplexity Computer 的实现细节声明为 Codex 标准。
+本文为中文归纳，不复制文章正文，也不把来源系统的实现细节声明为当前平台标准。
