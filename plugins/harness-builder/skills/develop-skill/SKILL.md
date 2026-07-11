@@ -1,6 +1,6 @@
 ---
 name: develop-skill
-description: Build a self-contained, portable Skill Package from a clearly defined real workflow. Use only when the user explicitly asks to create or develop a new Skill or encode a workflow as a Skill directory; reviewing, revising, or optimizing an existing Skill is out of scope.
+description: Load when the user asks to create a new Skill from a real workflow or encode an established process as a portable Skill Package. Do not load for reviewing, revising, or optimizing an existing Skill.
 ---
 
 <!-- BEGIN VENDORED WRITING-GREAT-SKILLS BODY -->

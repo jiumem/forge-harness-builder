@@ -64,6 +64,14 @@ class DevelopSkillFoundationTest(unittest.TestCase):
         self.assertNotIn("scripts/init_skill.py", forge_body)
         self.assertNotIn("scripts/validate_skill.py", forge_body)
 
+    def test_description_is_a_load_when_routing_trigger(self) -> None:
+        text = (DEVELOP / "SKILL.md").read_text(encoding="utf-8")
+        match = re.search(r"^description: (.+)$", text, re.MULTILINE)
+        self.assertIsNotNone(match, "develop-skill 缺少 Description")
+        self.assertTrue(match.group(1).startswith("Load when "))
+        self.assertIn("Do not load for reviewing", match.group(1))
+        self.assertLessEqual(len(match.group(1).split()), 50)
+
     def test_production_reference_is_present_and_attributed(self) -> None:
         reference = DEVELOP / "references" / "skill-production-practices.md"
         text = reference.read_text(encoding="utf-8")
