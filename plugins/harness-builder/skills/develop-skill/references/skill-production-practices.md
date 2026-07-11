@@ -1,82 +1,88 @@
-# Skill 生产实践
+# Skill Production Practices
 
-本文归纳生产环境中设计、改进和维护 Agent Skills 的经验，用于补充 `writing-great-skills` 的底层设计语言。它是判断标准，不是要求逐项执行的固定流程。
+This reference distills experience from designing, refining, and maintaining Agent Skills in production. It complements the design language in `writing-great-skills`. Use it as judgment criteria, not as a mandatory step-by-step process.
 
-## 先判断是否值得成为 Skill
+## Decide whether the work deserves a Skill
 
-Skill 用于注入默认 Agent 缺少、但任务需要稳定复用的上下文，例如：
+Use a Skill to provide durable context that the default Agent lacks and the task needs repeatedly, such as:
 
-- 训练数据中缺失的持久领域知识或企业流程。
-- 无额外上下文时容易做错、表现波动或必须保持一致的判断。
-- 来自专家的品味、取舍标准和组织约束。
-- 值得复用的日常、周期性或业务流程。
+- Domain knowledge or organization-specific workflows absent from training data.
+- Judgment that the Agent otherwise gets wrong, applies inconsistently, or must repeat predictably.
+- Expert taste, selection criteria, and organizational constraints.
+- Recurring daily, periodic, or business processes worth reusing.
 
-不要把模型已经掌握的命令、系统提示的复述、适用于多数请求的全局规则，或快于维护速度变化的接口说明包装成 Skill。每句话都会占用上下文；如果删除后 Agent 仍会做对，就不值得保留。
+Do not package commands the model already knows, restatements of the system prompt, rules relevant to most requests, or interface details that change faster than the Skill can be maintained. Every sentence consumes context. If removing it would not change Agent behavior, it does not earn its place.
 
-## 把 Skill 当作目录和上下文系统
+## Treat a Skill as a directory and context system
 
-`SKILL.md` 是入口，不必承载全部内容：
+`SKILL.md` is the hub, not necessarily the whole Skill:
 
-- `scripts/`：Agent 否则会反复重写、且适合确定性执行的代码。
-- `references/`：只在特定条件下需要的重型文档或领域资料。
-- `assets/`：Agent 复制、填充或转换的模板、Schema 和静态材料。
+- `scripts/`: deterministic code the Agent would otherwise reconstruct repeatedly.
+- `references/`: heavy documentation or domain material needed only under specific conditions.
+- `assets/`: templates, schemas, and static materials the Agent copies, fills, or transforms.
 
-复杂领域可以采用多层主题层级，先缩小到小范围，再选择具体资料。层级越深，越需要清晰导航、快速参考或搜索支持；未经策展的深层目录会把上下文成本转换成查找成本。
+Large domains may use multiple topical levels: first narrow to a small area, then select specific material. Every added level needs deliberate navigation, quick references, or search support. Uncurated depth merely trades context cost for retrieval cost.
 
-## Description 是路由触发器
+## Make Description a routing trigger
 
-Description 的核心问题是“用户在什么情况下需要加载它”，不是“这个 Skill 有什么功能”。优先使用真实请求中的意图表达，并检查：
+A Description should answer when the Skill must load, not explain what the Skill does. Prefer intent language drawn from real requests, and check whether:
 
-- 目标请求是否容易触发。
-- 相邻但不同的请求是否保持在边界外。
-- 新 Skill 是否与现有 Skills 竞争或产生误加载。
-- 每个词是否值得长期进入 Skill 索引上下文。
+- Target requests load the Skill reliably.
+- Similar but out-of-scope requests remain outside its boundary.
+- The new Skill competes with or accidentally triggers alongside existing Skills.
+- Every word earns its permanent cost in the Skill index.
 
-对 Model-invoked Skill，优先以 `Load when...` 开头；中文 Skill 可以使用等价的“当用户……时加载或使用”。这是路由写作模板，不是平台 Schema 的强制句式。User-invoked Skill 可以使用简短、面向用户的 Description。
+For a Model-invoked Skill, prefer starting with `Load when...`. A localized equivalent is acceptable when the Skill must use another language. Treat this as a routing template, not a platform Schema requirement. A User-invoked Skill may use a short, human-facing Description.
 
-从少量真实正例、相邻负例和已知失败开始，并将约 50 个英文词视为 Description 的压缩提醒，而不是平台硬格式限制。
+Start with a small set of real positive requests, neighboring negatives, and known failures. Use roughly 50 English words as a pressure to compress the Description, not as a platform format limit.
 
-Description 的小改动也可能改变整个 Skill 生态的路由行为。修改它时，应重新检查目标请求和相邻请求，而不能把它当作普通文案调整。
+Small Description edits can change routing across the Skill ecosystem. Recheck target and neighboring requests instead of treating the edit as ordinary copywriting.
 
-## 正文只写模型缺少的部分
+## Write only what the model is missing
 
-面向 Agent 写意图、判断和结果，不必像人类操作手册一样展开每条常识命令。相比固定命令序列，更有价值的内容通常是：
+Write intent, judgment, and outcomes for an Agent. Do not expand every familiar command as if the Skill were a human operations manual. High-value content usually explains:
 
-- 领域专家会选择、拒绝、保留或升级什么。
-- 哪些边界、例外和失败模式会改变决策。
-- 成功结果、权限和副作用应满足什么约束。
-- 在多个合理方案之间应依据什么取舍。
+- What a domain expert selects, rejects, preserves, or escalates.
+- Which boundaries, exceptions, and failure modes change the decision.
+- What success, permissions, and side effects must satisfy.
+- How to choose among multiple reasonable approaches.
 
-Gotchas 应从真实失败中生长。Agent 失败、误加载、漏加载或系统上下文变化时，先记录最小、具体的经验；不要预先编造大量特殊情况。
+Grow Gotchas from observed failures. When an Agent fails, loads off target, misses a trigger, or encounters changed system context, add the smallest concrete lesson. Do not invent a large set of hypothetical special cases in advance.
 
-条件性或体量很大的内容应移到按需加载的 Reference。只有所有执行路径都需要的规则才留在 `SKILL.md`。
+Move conditional or heavy material into References that load only when needed. Keep only rules required by every execution path in `SKILL.md`.
 
-## 用真实使用改进，而不是靠作者信心
+## Prefer English unless the user chooses otherwise
 
-在条件允许时，先观察没有 Skill 的 Agent，再用真实目标请求、相邻负例和已知失败检查新 Skill。需要区分不同证据：
+Write Skills in English by default. English model-facing instructions are easier to reuse across environments and usually align with the widest range of pretrained terminology, tools, and examples. Use another language when the user explicitly requests it or when domain correctness requires the Skill itself to operate in that language.
 
-- 静态验证只能证明格式和结构。
-- 路由案例用于检查加载与相邻误触发。
-- 真实 Agent 执行用于观察端到端行为。
-- 跨模型稳定性需要独立、重复的 Eval，不能从单次成功推断。
+This default applies to `SKILL.md`, References, bundled script documentation, and interface metadata. It does not constrain the language of outputs produced by the generated Skill unless its workflow requires one.
 
-当前工作流不把通用 Agent Eval 当作交付前置条件，但必须诚实报告实际运行过什么以及哪些行为仍未验证。
+## Improve through real use, not author confidence
 
-维护时优先依据新失败追加或修订 Gotcha。涉及 Description 的变化需要重新检查路由边界；系统提示或平台契约变化时，还要检查重复和竞争。
+When conditions allow, observe the Agent without the Skill, then check the Skill against real target requests, neighboring negatives, and known failures. Keep the evidence types distinct:
 
-## 运行时适配边界
+- Static validation proves format and structure only.
+- Routing cases probe loading and neighboring false positives.
+- Real Agent execution reveals end-to-end behavior.
+- Cross-model stability requires independent, repeated Evals and cannot be inferred from one successful run.
 
-不同 Agent 系统可能使用 `depends:`、Frontmatter stripping、自动复制沙箱或 `config.json` 等机制。来源系统中的实现细节不自动构成当前平台契约。
+The current workflow does not require a general Agent Eval before delivery, but it must report what actually ran and what remains untested.
 
-生成 Skill 时遵循当前运行环境提供的元数据和验证能力：
+Maintain Gotchas from new failures. Recheck routing boundaries whenever the Description changes. When system prompts or platform contracts change, also check for duplication and competition.
 
-- `SKILL.md` 使用 `name` 与 `description` 作为核心 Frontmatter。
-- 产品界面和调用策略放在 `agents/openai.yaml`。
-- 使用当前环境的权威 Validator，不在 Skill 内维护另一套平台 Schema。
-- Package 自带的脚本必须实际运行，不能用语法检查代替行为验证。
+## Respect runtime boundaries
 
-## 来源
+Agent systems may support mechanisms such as `depends:`, Frontmatter stripping, sandbox copying, or `config.json`. Details from one runtime do not automatically become contracts in another.
 
-- Perplexity Research：[《Designing, Refining, and Maintaining Agent Skills at Perplexity》](https://research.perplexity.ai/articles/designing-refining-and-maintaining-agent-skills-at-perplexity)，发布于 2026-05-01。
+Follow the metadata and validation capabilities exposed by the current environment:
 
-本文为中文归纳，不复制文章正文，也不把来源系统的实现细节声明为当前平台标准。
+- Use `name` and `description` as the core `SKILL.md` Frontmatter.
+- Put product interface and invocation policy in `agents/openai.yaml`.
+- Use the environment's authoritative Validator instead of maintaining another platform Schema inside the Skill.
+- Run bundled Package scripts; syntax checks do not replace behavioral verification.
+
+## Source
+
+- Perplexity Research: [“Designing, Refining, and Maintaining Agent Skills at Perplexity”](https://research.perplexity.ai/articles/designing-refining-and-maintaining-agent-skills-at-perplexity), published May 1, 2026.
+
+This document is an English synthesis. It does not reproduce the source article or treat source-runtime implementation details as standards for the current environment.

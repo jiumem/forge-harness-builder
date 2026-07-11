@@ -55,12 +55,14 @@ forge-harness-builder/
 └── labs/
 ```
 
-第一版已经原样导入两个上游 Skill：
+第一版曾原样导入两个上游 Skill：
 
 - `plugins/harness-builder/skills/writing-great-skills/`
 - `plugins/learning-harness/skills/teach/`
 
 来源固定为 `mattpocock/skills@391a2701dd948f94f56a39f7533f8eea9a859c87`。完整原样快照保存在 `third_party/mattpocock-skills/`；插件副本只适配 Codex User-invoked 元数据。除这两个明确的上游基线外，不在提案未确认前生成其他占位 `SKILL.md`。
+
+后续实现已将 `writing-great-skills` 正文与 Glossary 完整吸收到 `develop-skill`，并删除其独立运行目录；`teach` 仍保留独立运行副本。本节仅记录初始状态。
 
 ## 4. 共同设计原则
 
@@ -92,7 +94,7 @@ Model-invoked Skill 以 Context Load 换取自动发现；User-invoked Skill 以
 
 ## 5. Harness Builder 插件候选能力
 
-### 5.1 `writing-great-skills`（第一版已导入）
+### 5.1 `writing-great-skills`（第一版曾导入，现已吸收到 `develop-skill`）
 
 提供 Predictability、Invocation、Information Hierarchy、Leading Word、Completion Criterion、Progressive Disclosure、Premature Completion、Single Source of Truth、No-op、Sediment 和 Sprawl 等共享领域语言。
 

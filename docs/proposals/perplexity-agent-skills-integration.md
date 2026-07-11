@@ -46,7 +46,7 @@ Forge Workflow
 
 ### 3.1 社区基础
 
-`develop-skill/SKILL.md` 通过明确 Vendored 边界原样内嵌 `writing-great-skills` 正文，`GLOSSARY.md` 保持字节一致。完整性测试比较固定上游快照、独立运行副本和内嵌内容，防止静默漂移。
+`develop-skill/SKILL.md` 通过明确 Vendored 边界原样内嵌 `writing-great-skills` 正文，`GLOSSARY.md` 保持字节一致。完整性测试比较固定上游快照和内嵌内容，防止静默漂移。社区基础被完整吸收后，不再保留独立 `writing-great-skills` 运行 Skill。
 
 ### 3.2 Perplexity 生产经验
 
@@ -56,7 +56,7 @@ Perplexity 经验进入：
 develop-skill/references/skill-production-practices.md
 ```
 
-Reference 使用中文归纳质量标准，不复制文章正文。它提供判断工具，不建立必须逐项执行的固定状态机。
+Reference 使用英文归纳质量标准，不复制文章正文。它提供判断工具，不建立必须逐项执行的固定状态机，并建议生成 Skill 默认使用英文、用户明确指定时采用其他语言。
 
 ### 3.3 Forge 主流程
 
@@ -88,9 +88,10 @@ develop-skill/
 
 1. 理解用户要沉淀的真实方法和现有 Workspace 证据。
 2. 使用社区基础与 Perplexity Reference 设计 Invocation、正文和必要资源。
-3. 在系统临时目录完成 Package；目标 Package 自带脚本时实际运行它们。
-4. 使用当前环境提供的权威 Skill Validator；没有 Validator 时执行必要结构自检。
-5. 将最终目录交付到 `<current-workspace>/<skill-name>/`，成功后清理临时目录。
+3. 默认使用英文编写生成 Skill，用户明确指定时采用其他语言。
+4. 在系统临时目录完成 Package；目标 Package 自带脚本时实际运行它们。
+5. 使用当前环境提供的权威 Skill Validator；没有 Validator 时执行必要结构自检。
+6. 将最终目录交付到 `<current-workspace>/<skill-name>/`，成功后清理临时目录。
 
 目标目录已存在时不得覆盖，除非用户明确授权。
 
@@ -132,6 +133,8 @@ Package 必须能够整体移动，不得运行时依赖 `develop-skill`、兄�
 ## 8. 验收标准
 
 - `develop-skill` 原样保留社区正文和 Glossary。
+- `develop-skill` 运行 Package 全部使用英文，并默认生成英文 Skill。
+- 独立 `writing-great-skills` 运行 Skill 已删除，固定上游快照继续作为完整性基准。
 - Perplexity 实践具有明确来源，并与 Perplexity Computer 专属机制划清边界。
 - Forge 主流程简洁，不重复 Agent 已掌握的通用步骤。
 - 中间工作区固定为系统临时目录，最终目录固定为当前 Workspace。

@@ -1,6 +1,6 @@
 interface:
-  display_name: "开发 Skill Package"
-  short_description: "从真实工作方法开发自包含、可移动的 Skill 文件 Package"
-  default_prompt: "使用 $develop-skill 将这个工作方法开发为自包含、可移动的 Skill 文件 Package。"
+  display_name: "Develop Skill Package"
+  short_description: "Build portable Skill Packages from real workflows"
+  default_prompt: "Use $develop-skill to turn this real workflow into a self-contained, portable Skill Package."
 policy:
   allow_implicit_invocation: false

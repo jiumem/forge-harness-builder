@@ -4,7 +4,7 @@
 
 当前脚本：
 
-- `test_develop_skill_foundation.py`：比较固定上游快照、独立 `writing-great-skills` 和 `develop-skill` 内嵌正文与 Glossary，并锁定精简 Forge 工作流与 Perplexity Reference，防止运行契约静默漂移。
+- `test_develop_skill_foundation.py`：比较固定上游快照与 `develop-skill` 内嵌正文和 Glossary，并锁定英文运行 Package、精简 Forge 工作流与生产实践 Reference，防止运行契约静默漂移。
 
 运行方式：
 

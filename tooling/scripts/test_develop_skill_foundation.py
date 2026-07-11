@@ -17,7 +17,6 @@ UPSTREAM = (
     / "productivity"
     / "writing-great-skills"
 )
-BASELINE = ROOT / "plugins" / "harness-builder" / "skills" / "writing-great-skills"
 DEVELOP = ROOT / "plugins" / "harness-builder" / "skills" / "develop-skill"
 
 VENDORED_BODY_RE = re.compile(
@@ -37,31 +36,24 @@ def skill_body(path: Path) -> str:
 
 
 class DevelopSkillFoundationTest(unittest.TestCase):
-    def test_runtime_baseline_body_matches_upstream_snapshot(self) -> None:
-        self.assertEqual(
-            skill_body(BASELINE / "SKILL.md"),
-            skill_body(UPSTREAM / "SKILL.md"),
-        )
-
     def test_develop_skill_embeds_exact_upstream_body(self) -> None:
         text = (DEVELOP / "SKILL.md").read_text(encoding="utf-8")
         match = VENDORED_BODY_RE.search(text)
         self.assertIsNotNone(match, "develop-skill 缺少社区基础边界标记")
         self.assertEqual(match.group(1).rstrip("\n"), skill_body(UPSTREAM / "SKILL.md"))
 
-    def test_all_glossary_copies_match_upstream_snapshot(self) -> None:
+    def test_develop_glossary_matches_upstream_snapshot(self) -> None:
         expected = (UPSTREAM / "GLOSSARY.md").read_bytes()
-        self.assertEqual((BASELINE / "GLOSSARY.md").read_bytes(), expected)
         self.assertEqual((DEVELOP / "GLOSSARY.md").read_bytes(), expected)
 
     def test_develop_skill_keeps_concise_forge_workflow(self) -> None:
         text = (DEVELOP / "SKILL.md").read_text(encoding="utf-8")
         required_contracts = (
-            "[Skill 生产实践](references/skill-production-practices.md)",
-            "在系统临时目录中完成整个 Package",
+            "[Skill Production Practices](references/skill-production-practices.md)",
+            "Build the complete Package in the system temporary directory",
             "<current-workspace>/<skill-name>/",
-            "使用当前环境提供的权威 Skill Validator",
-            "不要自动安装、发布、提交或推送",
+            "Write the generated Skill in English unless the user explicitly requests another language",
+            "Do not install, publish, commit, or push it automatically",
         )
         for contract in required_contracts:
             with self.subTest(contract=contract):
@@ -75,9 +67,10 @@ class DevelopSkillFoundationTest(unittest.TestCase):
     def test_production_reference_is_present_and_attributed(self) -> None:
         reference = DEVELOP / "references" / "skill-production-practices.md"
         text = reference.read_text(encoding="utf-8")
-        self.assertIn("Description 是路由触发器", text)
+        self.assertIn("Make Description a routing trigger", text)
         self.assertIn("`Load when...`", text)
-        self.assertIn("Gotchas 应从真实失败中生长", text)
+        self.assertIn("Grow Gotchas from observed failures", text)
+        self.assertIn("Write Skills in English by default", text)
         self.assertIn(
             "https://research.perplexity.ai/articles/"
             "designing-refining-and-maintaining-agent-skills-at-perplexity",
@@ -93,12 +86,20 @@ class DevelopSkillFoundationTest(unittest.TestCase):
             with self.subTest(path=path.relative_to(DEVELOP)):
                 self.assertNotIn("codex", text.lower())
                 if path == reference:
-                    practices, separator, attribution = text.partition("## 来源")
-                    self.assertTrue(separator, "生产实践 Reference 缺少来源段")
+                    practices, separator, attribution = text.partition("## Source")
+                    self.assertTrue(separator, "生产实践 Reference 缺少 Source 段")
                     self.assertNotIn("perplexity", practices.lower())
                     self.assertIn("perplexity", attribution.lower())
                 else:
                     self.assertNotIn("perplexity", text.lower())
+
+    def test_runtime_package_is_written_in_english(self) -> None:
+        cjk = re.compile(r"[\u3400-\u9fff]")
+        for path in DEVELOP.rglob("*"):
+            if not path.is_file() or path.suffix not in {".md", ".yaml", ".yml"}:
+                continue
+            with self.subTest(path=path.relative_to(DEVELOP)):
+                self.assertIsNone(cjk.search(path.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

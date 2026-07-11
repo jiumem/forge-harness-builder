@@ -1,6 +1,6 @@
 ---
 name: develop-skill
-description: 将已经明确的真实工作方法从零开发为自包含、可移动的 Skill 文件 Package。仅在用户明确要求新建或开发一个不存在的 Skill，或把工作流沉淀为 Skill 目录时使用；已有 Skill 的评审、修订和优化不属于此 Skill。
+description: Build a self-contained, portable Skill Package from a clearly defined real workflow. Use only when the user explicitly asks to create or develop a new Skill or encode a workflow as a Skill directory; reviewing, revising, or optimizing an existing Skill is out of scope.
 ---
 
 <!-- BEGIN VENDORED WRITING-GREAT-SKILLS BODY -->
@@ -85,28 +85,29 @@ Use these to diagnose issues the user may be having with the skill.
 
 # Forge Skill Package Development
 
-以上社区基础提供设计判断。开发或验证 Skill 时，再阅读 [Skill 生产实践](references/skill-production-practices.md)，将其中的落地经验作为质量标准，而不是机械检查表。
+Use the community foundation above for design judgment. When developing or validating a Skill, read [Skill Production Practices](references/skill-production-practices.md) and apply its production experience as quality criteria, not as a mechanical checklist.
 
-## 基本流程
+## Workflow
 
-1. 理解用户要沉淀的真实工作方法，检查当前 Workspace 中的资料、示例和已有约定，只补充默认 Agent 缺少的知识与判断。
-2. 结合社区基础与生产实践设计 Invocation、正文和必要资源。`SKILL.md` Frontmatter 使用 `name` 与 `description`，调用策略放在 `agents/openai.yaml`。
-3. 在系统临时目录中完成整个 Package；只创建实际需要的 `scripts/`、`references/` 或 `assets/`。如果目标 Package 自带脚本，交付前实际运行它们。
-4. 使用当前环境提供的权威 Skill Validator；若环境没有 Validator，就检查名称与目录一致性、Frontmatter、`agents/openai.yaml`、本地链接和 Package 自包含性。
-5. 将完成的目录交付到 `<current-workspace>/<skill-name>/`。目标已存在时不得覆盖，除非用户明确授权；成功交付后清理临时目录。
+1. Understand the real workflow the user wants to preserve. Inspect relevant materials, examples, and conventions in the current Workspace, and add only knowledge or judgment the default Agent lacks.
+2. Use the community foundation and production practices to design Invocation, instructions, and necessary resources. Keep `name` and `description` in `SKILL.md` Frontmatter, and place invocation policy in `agents/openai.yaml`.
+3. Write the generated Skill in English unless the user explicitly requests another language.
+4. Build the complete Package in the system temporary directory. Create `scripts/`, `references/`, or `assets/` only when needed, and run any bundled scripts before delivery.
+5. Use the authoritative Skill Validator available in the current environment. If none is available, check name-directory consistency, Frontmatter, `agents/openai.yaml`, local links, and Package self-containment.
+6. Deliver the completed directory to `<current-workspace>/<skill-name>/`. Do not overwrite an existing target without explicit user authorization. Clean up temporary files after successful delivery.
 
-## 交付物
+## Deliverable
 
 ```text
 <skill-name>/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
-├── scripts/       # 按需
-├── references/    # 按需
-└── assets/        # 按需
+├── scripts/       # when needed
+├── references/    # when needed
+└── assets/        # when needed
 ```
 
-Package 被整体移动后仍应独立工作，不得运行时依赖本 Skill、兄弟 Skill 或开发仓库中的私有路径。交付时报告绝对路径、文件树、Invocation 类型、验证结果和仍未验证的重要行为。
+The Package must continue to work when moved as a whole. It must not depend at runtime on this Skill, sibling Skills, or private paths in the development repository. Report the absolute path, file tree, Invocation type, validation performed, and important untested behavior.
 
-只交付 Skill Package；不要自动安装、发布、提交或推送。
+Deliver only the Skill Package. Do not install, publish, commit, or push it automatically.

@@ -16,9 +16,9 @@
 1. `develop-skill`：从真实工作方法开发一个自包含、可移动的 Skill Package。
 2. `review-skill`：评审已有 Skill，默认只读；用户明确授权时实施最小修订。
 
-`develop-skill` 原样内嵌 `writing-great-skills` 的社区正文与 Glossary，保持其经过实践检验的设计语言；Perplexity 的生产经验归纳到独立 Reference，并明确区分 Perplexity Computer 的实现细节与 Codex 契约。
+`develop-skill` 原样内嵌 `writing-great-skills` 的社区正文与 Glossary，保持其经过实践检验的设计语言；独立 `writing-great-skills` 运行 Skill 在完整吸收后删除。Perplexity 的生产经验归纳到独立 Reference，并明确区分来源系统实现细节与当前平台契约。
 
-Forge 主流程只说明必要的产品约定：理解真实方法、设计必要内容、在系统临时目录完成 Package、使用当前环境权威验证能力、将最终目录交付到当前 Workspace。中间流程由 Agent 自主组织，不建立额外状态机。
+Forge 主流程只说明必要的产品约定：理解真实方法、设计必要内容、默认使用英文、在系统临时目录完成 Package、使用当前环境权威验证能力、将最终目录交付到当前 Workspace。用户明确指定时可以使用其他语言；中间流程由 Agent 自主组织，不建立额外状态机。
 
 目标 Skill Package 至少包含 `SKILL.md` 和 `agents/openai.yaml`，只在实际需要时包含 `scripts/`、`references/` 或 `assets/`。Package 被整体移动后仍应独立工作。
 
@@ -34,6 +34,7 @@ Forge 主流程只说明必要的产品约定：理解真实方法、设计必�
 
 - 用户只需理解“从零开发”和“评审已有 Skill”两个产品入口。
 - 社区设计基础、Perplexity 生产经验和 Forge 交付约定各有唯一权威位置。
+- 运行 Skill 默认使用英文，减少多语言维护分叉并提高跨环境复用性。
 - `develop-skill` 交付完整文件目录，而不是提案或空骨架。
 - 删除重复 Agent 能力和自维护平台 Schema，缩小运行与维护范围。
 
