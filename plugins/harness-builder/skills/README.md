@@ -4,7 +4,7 @@
 
 当前包含：
 
-- `develop-skill/`：原样内嵌社区设计基础，叠加 Forge/Perplexity 生产工作流，开发自包含 Skill Package 并执行确定性结构验证。
+- `develop-skill/`：原样内嵌社区设计基础，通过独立 Reference 提供 Perplexity 生产经验，并以精简工作流开发自包含 Skill Package。
 - `review-skill/`：评审和按明确授权修订已有 Skill。
 - `writing-great-skills/`：从 `mattpocock/skills` 导入的底层设计语言和原则。
 

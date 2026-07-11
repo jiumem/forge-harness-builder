@@ -35,12 +35,8 @@ _避免使用_：学习主题、课程名称。
 _避免使用_：上课日志、学习进度流水。
 
 **Skill Package**：
-一个以 Skill 名称命名、可以整体移动且不依赖开发工具或兄弟 Skill 才能运行的文件目录。至少包含 `SKILL.md` 和 `agents/openai.yaml`，仅在行为契约证明必要时包含 `scripts/`、`references/` 或 `assets/`。
+一个以 Skill 名称命名、可以整体移动且不依赖开发工具或兄弟 Skill 才能运行的文件目录。至少包含 `SKILL.md` 和 `agents/openai.yaml`，仅在实际需要时包含 `scripts/`、`references/` 或 `assets/`。
 _避免使用_：Skill 文件、Skill 项目、插件包。
-
-**Skill Package Ready**：
-Skill Package 已通过确定性结构验证和交付前自检，已知但尚未自动验证的行为风险已经披露，可以交给用户验收或进入安装、发布等后续流程。它不代表跨模型行为稳定性已经被证明。
-_避免使用_：完成、已发布、Eval 通过。
 
 **Finding**：
 对已有 Skill 的可定位评审结论，包含优先级、精确证据、行为影响和最小修复方向。没有可验证行为影响的偏好不属于 Finding。

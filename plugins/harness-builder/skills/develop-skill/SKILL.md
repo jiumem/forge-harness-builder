@@ -85,171 +85,28 @@ Use these to diagnose issues the user may be having with the skill.
 
 # Forge Skill Package Development
 
-The foundation above is mandatory design context. Apply it while executing the production workflow below; do not merely repeat its vocabulary in the final response.
+以上社区基础提供设计判断。开发或验证 Skill 时，再阅读 [Perplexity Skill 生产实践](references/perplexity-skill-practices.md)，将其中的落地经验作为质量标准，而不是机械检查表。
 
-## Codex compatibility override
+## 基本流程
 
-Preserve the upstream Invocation reasoning, but use Codex package mechanics for every generated Skill:
+1. 理解用户要沉淀的真实工作方法，检查当前 Workspace 中的资料、示例和已有约定，只补充默认 Agent 缺少的知识与判断。
+2. 结合社区基础与 Perplexity 实践设计 Invocation、正文和必要资源。生成 Codex Skill 时，`SKILL.md` Frontmatter 使用 `name` 与 `description`，调用策略放在 `agents/openai.yaml`。
+3. 在系统临时目录中完成整个 Package；只创建实际需要的 `scripts/`、`references/` 或 `assets/`。如果目标 Package 自带脚本，交付前实际运行它们。
+4. 使用当前环境提供的权威 Skill Validator；若环境没有 Validator，就检查名称与目录一致性、Frontmatter、`agents/openai.yaml`、本地链接和 Package 自包含性。
+5. 将完成的目录交付到 `<current-workspace>/<skill-name>/`。目标已存在时不得覆盖，除非用户明确授权；成功交付后清理临时目录。
 
-- Keep `SKILL.md` Frontmatter to `name` and `description`; never emit `disable-model-invocation` or `argument-hint` into a Codex Skill.
-- Express User-invoked behavior with `agents/openai.yaml` and `policy.allow_implicit_invocation: false`.
-- Express Model-invoked behavior with `policy.allow_implicit_invocation: true` or the Codex default.
-- Treat the Claude-specific mechanics in the vendored foundation and Glossary as preserved upstream provenance; this override is authoritative for generated Codex files.
-
-## Product contract
-
-Deliver a self-contained, movable Skill file Package. The successful artifact is a directory, not a proposal, plugin manifest, Marketplace entry, installation, release, or claim of cross-model reliability.
+## 交付物
 
 ```text
 <skill-name>/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
-├── scripts/       # only when deterministic code is justified
-├── references/    # only when a conditional branch needs heavy context
-└── assets/        # only when output reuses templates or static material
+├── scripts/       # 按需
+├── references/    # 按需
+└── assets/        # 按需
 ```
 
-Use only these terminal states:
+Package 被整体移动后仍应独立工作，不得运行时依赖本 Skill、兄弟 Skill 或开发仓库中的私有路径。交付时报告绝对路径、文件树、Invocation 类型、验证结果和仍未验证的重要行为。
 
-- `not-needed`: the default agent or one local prompt can already perform the process; create nothing.
-- `blocked`: a missing decision would materially change the contract, or the target cannot be written safely.
-- `draft`: files exist, but a named contract or validation gap remains.
-- `skill-package-ready`: the Package is self-contained, statically valid, pruned, and accompanied by honest validation evidence.
-
-If a complete target Skill existed before this invocation, stop the creation path and direct the user to `review-skill`. Resume only when the user explicitly identifies it as an unfinished draft. Never silently overwrite an existing directory.
-
-## Step 0: Prove the Skill is needed
-
-Start with the behavior gap, not a Skill name. Establish all of:
-
-1. The current behavior that is wrong, missing, inconsistent, or too dependent on private taste or knowledge.
-2. Why one sentence in the user's prompt, `AGENTS.md`, ordinary documentation, or a deterministic tool is insufficient.
-3. At least one observed or credible failure that the Skill must prevent.
-
-When a fresh agent or subagent can be run safely, execute representative requests without the proposed Skill and preserve the raw result as the baseline. When no clean baseline execution surface exists, perform a default-behavior analysis and label it `baseline-not-run`; do not pretend analysis is an Eval.
-
-Return `not-needed` when the Skill only restates commands, global rules, generic best practices, or knowledge the model already applies reliably.
-
-Completion criterion: a concrete default-behavior delta exists and the chosen Codex surface is justified.
-
-## Step 1: Extract a sourced workflow contract
-
-Inspect the evidence the user placed in scope before designing the Skill body: supplied documents, repository behavior, existing procedures, output examples, failure reports, and safe read-only executions. Model the real method as a contract containing:
-
-- Entry triggers, required inputs, actors, and authority boundaries.
-- States, state transitions, branch decisions, and the facts that choose each Branch.
-- Outputs, side effects, persistence, and the observable acceptance result.
-- Empty, error, permission, cancellation, retry, and recovery behavior that the workflow can actually enter.
-- Domain judgment that an ordinary agent would not know: what experts select, reject, compare, preserve, or escalate.
-
-Tag every high-impact rule as `user-stated`, `source-evidenced`, or `run-observed`, with a concise pointer to its source. Mark low-impact deductions as `inferred` and disclose them in the handoff. Never turn a guess into a domain rule. If a missing fact could change permissions, destructive effects, a core Branch, or the acceptance result, return `blocked` and name the missing decision.
-
-Keep this evidence map as development material unless the target Skill needs a source at runtime. The delivered Package must contain the operational rule, not a dependency on inaccessible development notes.
-
-Completion criterion: the core path and material edge states form a source-backed contract, and no high-impact behavior depends on Agent invention.
-
-## Step 2: Build the hero set before writing
-
-Create a compact design set from real user language:
-
-- Two to five **hero queries** that represent the highest-value target behavior.
-- At least two **neighbor negatives** that are lexically similar but belong outside the Skill.
-- Known failure samples, when they exist.
-- Forbidden loads, writes, tools, or side effects that define a hard boundary.
-- The observable result and failure state for each positive case.
-
-Do not store this set inside the delivered Package unless the target Skill needs it at runtime. Keep it as development evidence and include a concise case summary in the handoff.
-
-Completion criterion: the set distinguishes the target domain from its nearest neighbors and exposes the original behavior gap.
-
-## Step 3: Design Invocation before the body
-
-Choose Model-invoked only when autonomous discovery or cross-Skill reach is worth permanent Context Load. Otherwise choose User-invoked and explicitly set `policy.allow_implicit_invocation: false`.
-
-For a Model-invoked Skill:
-
-- Write the Description as a routing trigger: when to load, in language users actually use.
-- Front-load the leading word and give one trigger per real Branch.
-- Include neighbor boundaries where omission would cause off-target loading.
-- Do not summarize the workflow or advertise value.
-- Use the Perplexity heuristic of roughly 50 words or fewer as a pressure to prune, not a Codex hard limit.
-
-For a User-invoked Skill:
-
-- Use a short human-facing Description.
-- Make the display name and default Prompt sufficient for deliberate selection.
-- Keep `$skill-name` explicit in `agents/openai.yaml`.
-
-Walk every hero and neighbor case against the proposed Description. Revise the smallest words that explain misses or spillover; Description changes are ecosystem changes, not copy edits.
-
-Completion criterion: every target Branch has a reason to load, every neighbor negative has a reason to remain out, and metadata expresses one Invocation contract.
-
-## Step 4: Write only the missing procedural knowledge
-
-Write the body for an agent, not a human onboarding guide:
-
-- State decisions, state transitions, permissions, gotchas, and completion criteria the default model would otherwise miss.
-- Prefer intent-level operations over brittle command transcripts. Give deterministic or fragile work to scripts.
-- Put domain taste and judgment into operational choices: what to select, reject, preserve, compare, or escalate.
-- Convert prohibitions into positive target behavior. Keep a hard ban only when necessary, and pair it with the safe alternative.
-- Seed Gotchas only from a known failure or a strongly evidenced high-cost edge. Do not invent a long caution list to look complete.
-- Cover relevant loading, empty, error, permission, retry, cancel, recovery, and persistence states; omit states the workflow cannot enter.
-
-Every ordered step ends with a checkable Completion Criterion. If later steps cause rushing, sharpen the criterion before splitting the sequence.
-
-Completion criterion: each sentence changes behavior versus the default, and every core user path reaches a visible result or formal failure state.
-
-## Step 5: Build the hierarchy as a routing system
-
-Start from the minimal Package. Add a file only when its runtime role is proven:
-
-- `SKILL.md`: instructions and reference required by every execution path.
-- `scripts/`: deterministic logic the agent would otherwise reconstruct or execute unreliably.
-- `references/`: heavy or conditional material reached by a Markdown inline Context Pointer that states when to read it.
-- `assets/`: templates, schemas, or static output material that should be copied or filled.
-
-Use one level of references by default. When a domain is too large for one choice, introduce a curated hierarchy that first selects a small subject area, then a specific topic; add navigation or search support so indirection does not become a new failure mode.
-
-The delivered Package must not depend on this `develop-skill`, `writing-great-skills`, a sibling Skill, or repository-relative files. It may declare real external tools in `agents/openai.yaml`.
-
-Completion criterion: every file has a runtime consumer and loading condition; copying the directory preserves all local behavior.
-
-## Step 6: Scaffold and implement
-
-Resolve this Skill's own directory from the loaded `SKILL.md`; never assume the user's current working directory. Use the absolute path to `scripts/init_skill.py` to create the target atomically. Provide the final name, Description, UI strings, default Prompt, Invocation policy, and only the resource directories already justified.
-
-Implement reusable scripts, references, and assets first, then write `SKILL.md` around their actual contracts. Keep Frontmatter to `name` and `description`. Use Markdown inline local links for runtime Context Pointers.
-
-When interrupted after creation, return `draft` with the exact remaining contract gaps. Do not relabel a valid skeleton as a valuable Skill.
-
-Completion criterion: every design-set requirement is implemented in one authoritative place and no extra capability appeared during authoring.
-
-## Step 7: Red-team and prune
-
-Run the absolute path to `scripts/validate_skill.py` against the target Package, then inspect behavior rather than stopping at structure:
-
-1. Replay the hero and neighbor set as a contract walkthrough. If fresh execution is available, run it without leaking expected answers; otherwise label the result `walkthrough-only`.
-2. Verify that required References are reached by strong pointers and irrelevant References remain conditional.
-3. Apply every failure mode from the foundation above: Premature Completion, Duplication, Sediment, Sprawl, No-op, and Negation.
-4. Ask of every sentence: would the agent get this wrong without it? Delete the sentence when the answer is no.
-5. Verify user-visible success, empty, blocked, cancellation, retry, and recovery behavior where relevant.
-6. Re-run static validation after every structural change.
-
-Do not use the author's own confidence as evidence. Distinguish `static-pass`, `walkthrough-pass`, and an actually executed forward test.
-
-Completion criterion: static validation passes, every hero and neighbor case has evidence or an explicit untested label, and no known defect remains in data safety, permissions, Invocation, the core path, or a primary completion criterion.
-
-## Step 8: Deliver evidence, not ceremony
-
-Return `skill-package-ready` only with:
-
-- The absolute Package path and exact file tree.
-- Invocation type and final Description.
-- Hero queries, neighbor negatives, and the original failure being addressed.
-- The workflow contract's evidence classes, unresolved low-impact inferences, and any unavailable source.
-- Static validation commands and results.
-- Forward tests actually run, including failures and revisions.
-- Untested behavior, external dependencies, and recommended next real-use sample.
-
-The Package is ready for user acceptance or a later install/publish workflow. It is not automatically installed, published, committed, or proven stable across models.
+只交付 Skill Package；不要自动安装、发布、提交或推送。

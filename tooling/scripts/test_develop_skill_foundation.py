@@ -54,19 +54,34 @@ class DevelopSkillFoundationTest(unittest.TestCase):
         self.assertEqual((BASELINE / "GLOSSARY.md").read_bytes(), expected)
         self.assertEqual((DEVELOP / "GLOSSARY.md").read_bytes(), expected)
 
-    def test_develop_skill_keeps_codex_and_production_overrides(self) -> None:
+    def test_develop_skill_keeps_concise_forge_workflow(self) -> None:
         text = (DEVELOP / "SKILL.md").read_text(encoding="utf-8")
         required_contracts = (
-            "## Codex compatibility override",
-            "## Step 1: Extract a sourced workflow contract",
-            "## Step 2: Build the hero set before writing",
-            "## Step 3: Design Invocation before the body",
-            "## Step 7: Red-team and prune",
-            "## Step 8: Deliver evidence, not ceremony",
+            "[Perplexity Skill 生产实践](references/perplexity-skill-practices.md)",
+            "在系统临时目录中完成整个 Package",
+            "<current-workspace>/<skill-name>/",
+            "使用当前环境提供的权威 Skill Validator",
+            "不要自动安装、发布、提交或推送",
         )
         for contract in required_contracts:
             with self.subTest(contract=contract):
                 self.assertIn(contract, text)
+
+        forge_body = text.split("# Forge Skill Package Development", maxsplit=1)[1]
+        self.assertNotIn("## Step 0", forge_body)
+        self.assertNotIn("scripts/init_skill.py", forge_body)
+        self.assertNotIn("scripts/validate_skill.py", forge_body)
+
+    def test_perplexity_reference_is_present_and_attributed(self) -> None:
+        reference = DEVELOP / "references" / "perplexity-skill-practices.md"
+        text = reference.read_text(encoding="utf-8")
+        self.assertIn("Description 是路由触发器", text)
+        self.assertIn("Gotchas 应从真实失败中生长", text)
+        self.assertIn(
+            "https://research.perplexity.ai/articles/"
+            "designing-refining-and-maintaining-agent-skills-at-perplexity",
+            text,
+        )
 
 
 if __name__ == "__main__":

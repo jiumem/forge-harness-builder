@@ -5,7 +5,7 @@
 
 ## 背景
 
-初始架构提出 `scaffold-harness`、`review-skill`、`evaluate-skill` 和候选 `evolve-skill`。Perplexity 的生产方法进一步强调无 Skill 基线、Eval-first、Description 路由、目录层级和 Gotchas 维护。
+初始架构提出 `scaffold-harness`、`review-skill`、`evaluate-skill` 和候选 `evolve-skill`。Perplexity 的生产经验进一步强调 Skill 必要性、Description 路由、目录层级、真实失败和持续迭代。
 
 通用 Skill Eval 的真实执行对象不是函数，而是 `Agent + Skill + Prompt + Fixture`。可靠实现需要独立 Agent 会话、Skill 加载隔离、轨迹观测、重复运行和非确定性判定。首期同时建设这些基础设施会扩大范围，并推迟最核心用户价值的验证。
 
@@ -16,27 +16,31 @@
 1. `develop-skill`：从真实工作方法开发一个自包含、可移动的 Skill Package。
 2. `review-skill`：评审已有 Skill，默认只读；用户明确授权时实施最小修订。
 
-`writing-great-skills` 保持上游正文不变，作为用户主动调用的独立设计参考。`develop-skill` 同时原样内嵌其社区正文与 Glossary，再追加 Forge/Perplexity 生产流程；自动完整性测试防止内嵌基础与固定快照漂移。生成的目标 Skill Package 不依赖 `develop-skill`、`writing-great-skills` 或其他兄弟 Skill。
+`develop-skill` 原样内嵌 `writing-great-skills` 的社区正文与 Glossary，保持其经过实践检验的设计语言；Perplexity 的生产经验归纳到独立 Reference，并明确区分 Perplexity Computer 的实现细节与 Codex 契约。
 
-Skill Package 的成功交付状态为 `skill-package-ready`。它至少包含 `SKILL.md` 和 `agents/openai.yaml`，只在行为契约证明必要时包含 `scripts/`、`references/` 或 `assets/`。Package 被整体移动后仍应独立工作。
+Forge 主流程只说明必要的产品约定：理解真实方法、设计必要内容、在系统临时目录完成 Package、使用当前环境权威验证能力、将最终目录交付到当前 Workspace。中间流程由 Agent 自主组织，不建立额外状态机。
 
-`develop-skill` 不创建插件 Manifest、Marketplace，不安装、发布或操作 GitHub。原 `scaffold-harness` 的确定性部分折叠为 `develop-skill` 内部脚手架。已有 Skill 的持续优化由 `review-skill` 承担，首期不创建 `evolve-skill`。
+目标 Skill Package 至少包含 `SKILL.md` 和 `agents/openai.yaml`，只在实际需要时包含 `scripts/`、`references/` 或 `assets/`。Package 被整体移动后仍应独立工作。
 
-通用 Agent Skill Eval Harness 和 `evaluate-skill` 延期至 [GitHub Issue #1](https://github.com/jiumem/forge-harness-builder/issues/1)。首期只承诺确定性结构验证、Agent 交付前自检和风险披露，不声称已经证明跨模型行为稳定性。
+`develop-skill` 不自带脚手架或平台 Schema Validator。创建文件是 Agent 的基础能力；自研 Validator 容易与 Codex 平台契约形成第二真理源。目标 Package 包含脚本时，应实际运行脚本；平台提供 Validator 时使用平台能力。
+
+`develop-skill` 不创建插件 Manifest、Marketplace，不安装、发布、提交或推送。已有 Skill 的持续优化由 `review-skill` 承担，首期不创建 `evolve-skill`。
+
+通用 Agent Skill Eval Harness 和 `evaluate-skill` 延期至 [GitHub Issue #1](https://github.com/jiumem/forge-harness-builder/issues/1)。首期不声称已经证明 Invocation Precision、Recall 或跨模型行为稳定性。
 
 ## 结果
 
 正面结果：
 
 - 用户只需理解“从零开发”和“评审已有 Skill”两个产品入口。
-- `develop-skill` 能从输入工作方法形成完整文件交付，而不是停在提案或目录骨架。
-- 自动验证基础设施不会阻塞核心工作流落地。
-- Skill Package 边界使产物能够独立复制、安装或进入插件。
+- 社区设计基础、Perplexity 生产经验和 Forge 交付约定各有唯一权威位置。
+- `develop-skill` 交付完整文件目录，而不是提案或空骨架。
+- 删除重复 Agent 能力和自维护平台 Schema，缩小运行与维护范围。
 
 代价与限制：
 
 - 首期无法自动计算 Invocation Precision、Recall 或跨模型稳定性。
-- `skill-package-ready` 不能解释为 Eval 通过或已经发布。
+- 没有平台 Validator 的环境只能执行 Agent 自检和目标脚本验证。
 - 真实使用失败仍需要人工收集，直到 Issue #1 的启动条件满足。
 
 ## 被否决的方案
@@ -49,6 +53,10 @@ Skill Package 的成功交付状态为 `skill-package-ready`。它至少包含 `
 
 基础设施复杂度和未知运行时契约超过首期核心价值验证所需范围。
 
-### 让新 Skills 通过兄弟路径运行时读取 `writing-great-skills`
+### 在 `develop-skill` 中维护脚手架和通用 Validator
+
+脚手架重复 Agent 已有文件操作能力；通用 Validator 必须持续追踪 Codex Schema，容易误拒绝合法 Skill，并以静态通过制造行为可靠性的错觉。
+
+### 让新 Skills 通过兄弟路径读取 `writing-great-skills`
 
 这会使运行结果依赖兄弟 Skill 的可见性和安装布局。`develop-skill` 改为受控内嵌完整社区基础；目标 Package 仍保持自包含。
