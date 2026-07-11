@@ -1,8 +1,9 @@
 ---
-name: writing-great-skills
-description: Reference for writing and editing skills well — the vocabulary and principles that make a skill predictable.
+name: develop-skill
+description: Load when the user asks to create a new Skill from a real workflow or encode an established process as a portable Skill Package. Do not load for reviewing, revising, or optimizing an existing Skill.
 ---
 
+<!-- BEGIN VENDORED WRITING-GREAT-SKILLS BODY -->
 A skill exists to wrangle determinism out of a stochastic system. **Predictability** — the agent taking the same _process_ every run, not producing the same output — is the root virtue; every lever below serves it.
 
 **Bold terms** are defined in [`GLOSSARY.md`](GLOSSARY.md); look them up there for the full meaning.
@@ -80,3 +81,33 @@ Use these to diagnose issues the user may be having with the skill.
 - **Sprawl** — a skill simply too long, even when every line is live and unique. Hurts readability and maintainability and wastes tokens. The cure is the ladder: disclose **reference** behind pointers, and split by **branch** or sequence so each path carries only what it needs.
 - **No-op** — a line the model already obeys by default, so you pay load to say nothing. The test: does it change behaviour versus the default? A weak leading word (_be thorough_ when the agent is already thorough-ish) is a no-op; the fix is a stronger word (_relentless_), not a different technique.
 - **Negation** — steering by prohibition backfires: _don't think of an elephant_ names the elephant and makes it more available, not less. Prompt the **positive** — state the target behaviour so the banned one is never spoken; keep a prohibition only as a hard guardrail you can't phrase positively, and even then pair it with what to do instead.
+<!-- END VENDORED WRITING-GREAT-SKILLS BODY -->
+
+# Forge Skill Package Development
+
+Use the community foundation above for design judgment. When developing or validating a Skill, read [Skill Production Practices](references/skill-production-practices.md) and apply its production experience as quality criteria, not as a mechanical checklist.
+
+## Workflow
+
+1. Understand the real workflow the user wants to preserve. Inspect relevant materials, examples, and conventions in the current Workspace, and add only knowledge or judgment the default Agent lacks.
+2. Use the community foundation and production practices to design Invocation, instructions, and necessary resources. Keep `name` and `description` in `SKILL.md` Frontmatter, and place invocation policy in `agents/openai.yaml`.
+3. Write the generated Skill in English unless the user explicitly requests another language.
+4. Build the complete Package in the system temporary directory. Create `scripts/`, `references/`, or `assets/` only when needed, and run any bundled scripts before delivery.
+5. Use the authoritative Skill Validator available in the current environment. If none is available, check name-directory consistency, Frontmatter, `agents/openai.yaml`, local links, and Package self-containment.
+6. Deliver the completed directory to `<current-workspace>/<skill-name>/`. Do not overwrite an existing target without explicit user authorization. Clean up temporary files after successful delivery.
+
+## Deliverable
+
+```text
+<skill-name>/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+├── scripts/       # when needed
+├── references/    # when needed
+└── assets/        # when needed
+```
+
+The Package must continue to work when moved as a whole. It must not depend at runtime on this Skill, sibling Skills, or private paths in the development repository. Report the absolute path, file tree, Invocation type, validation performed, and important untested behavior.
+
+Deliver only the Skill Package. Do not install, publish, commit, or push it automatically.

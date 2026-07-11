@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Skill"
+  short_description: "Review existing Skill Packages and report actionable findings"
+  default_prompt: "Use $review-skill to review this existing Skill Package and report evidence-backed findings by severity."
+policy:
+  allow_implicit_invocation: true
