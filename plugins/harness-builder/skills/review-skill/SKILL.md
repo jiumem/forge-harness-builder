@@ -1,11 +1,11 @@
 ---
 name: review-skill
-description: Load when the user asks to review, audit, critique, improve, or optimize an existing Skill or Skill Package. Do not load for creating a new Skill, ordinary code review, or general document editing.
+description: Load when the user asks to review an existing Skill or apply improvements to a Skill Package. Do not load for creating a new Skill, ordinary code review, or general document editing.
 ---
 
 # Review Skill
 
-Read [Skill Review Practices](references/skill-review-practices.md) before assessing the target. Apply every relevant lens, but do not return a checklist; report only evidence-backed Findings that affect behavior, routing, safety, portability, or meaningful maintenance cost.
+Use the Contents in [Skill Review Practices](references/skill-review-practices.md) to select every section relevant to the target. Always assess necessity, Invocation boundaries, Package identity and portability, and evidence threshold. Load the remaining lenses only when the target's behavior or resources make them relevant. Do not return a checklist; report only evidence-backed Findings that affect behavior, routing, safety, portability, or meaningful maintenance cost.
 
 ## Workflow
 
@@ -13,7 +13,7 @@ Read [Skill Review Practices](references/skill-review-practices.md) before asses
 2. Review read-only by default. Modify files only when the user explicitly asks to edit the Skill, apply fixes, or implement selected changes. Requests for findings, suggestions, or optimization ideas remain read-only.
 3. Use the authoritative Validator available in the current environment when it is safe and relevant. During a read-only review, do not execute target-owned scripts or commands; inspect their contracts and record behavioral validation limits.
 4. Report only issues supported by a precise file location, observable state, safe validation result, or missing required artifact. Do not turn preferences, generic praise, or hypothetical edge cases into Findings.
-5. When modification is authorized, apply the smallest effective change in the authoritative location, preserve unrelated work and attribution, run safe relevant validation, and recheck every Finding the change was meant to close.
+5. When modification is authorized, apply the smallest effective change in the authoritative location and preserve unrelated work and attribution. After editing, reapply every relevant review lens to the complete Package, not only to the Findings being fixed. Then run safe relevant validation and report every closed, remaining, or newly discovered issue.
 
 ## Deliverable
 

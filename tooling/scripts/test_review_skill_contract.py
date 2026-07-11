@@ -19,9 +19,14 @@ class ReviewSkillContractTest(unittest.TestCase):
         match = re.search(r"^description: (.+)$", text, re.MULTILINE)
         self.assertIsNotNone(match, "review-skill 缺少 Description")
         description = match.group(1)
-        self.assertTrue(description.startswith("Load when "))
-        self.assertIn("existing Skill", description)
-        self.assertIn("Do not load for creating", description)
+        self.assertEqual(
+            description,
+            "Load when the user asks to review an existing Skill or apply improvements "
+            "to a Skill Package. Do not load for creating a new Skill, ordinary code "
+            "review, or general document editing.",
+        )
+        self.assertEqual(description.count("Load when "), 1)
+        self.assertEqual(description.count("Do not load for "), 1)
         self.assertLessEqual(len(description.split()), 50)
 
     def test_package_contains_only_justified_runtime_resources(self) -> None:
@@ -38,11 +43,20 @@ class ReviewSkillContractTest(unittest.TestCase):
             "Requests for findings, suggestions, or optimization ideas remain read-only",
             "do not execute target-owned scripts or commands",
             "apply the smallest effective change",
+            "reapply every relevant review lens to the complete Package",
+            "closed, remaining, or newly discovered issue",
             "Do not install, publish, commit, or push",
         )
         for contract in required_contracts:
             with self.subTest(contract=contract):
                 self.assertIn(contract, text)
+
+    def test_workflow_selects_reference_sections_progressively(self) -> None:
+        text = (REVIEW / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Use the Contents", text)
+        self.assertIn("Always assess necessity", text)
+        self.assertIn("Load the remaining lenses only when", text)
+        self.assertNotIn("Read [Skill Review Practices]", text)
 
     def test_reference_covers_the_full_skill_quality_model(self) -> None:
         text = REFERENCE.read_text(encoding="utf-8")
@@ -71,7 +85,11 @@ class ReviewSkillContractTest(unittest.TestCase):
             "No-op",
             "Negation",
             "Cross-model stability",
-            "the directory name, `SKILL.md` Frontmatter name, `$skill-name` references",
+            "Verify machine identity exactly",
+            "Package directory basename must equal the `SKILL.md` Frontmatter name",
+            "Verify interface metadata semantically",
+            "`display_name` may use a natural human-facing label",
+            "report the ambiguity instead of guessing",
         )
         for value in (*required_sections, *required_concepts):
             with self.subTest(value=value):

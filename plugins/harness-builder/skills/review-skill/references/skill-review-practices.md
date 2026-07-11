@@ -55,7 +55,8 @@ Compare Description, invocation policy, interface metadata, and body for contrad
 
 Review the Package as a directory whose files have different loading costs:
 
-- Verify Package identity before reviewing content: the directory name, `SKILL.md` Frontmatter name, `$skill-name` references, and interface metadata must identify the same Skill.
+- Verify machine identity exactly: the Package directory basename must equal the `SKILL.md` Frontmatter name, and every `$skill-name` reference must use that same name.
+- Verify interface metadata semantically: `display_name` may use a natural human-facing label and need not equal the Package directory basename. `short_description` and `default_prompt` must describe the same capability, while `default_prompt` must reference the exact `$skill-name`. If the canonical machine name cannot be determined from the user request, Package history, or authoritative references, report the ambiguity instead of guessing.
 
 - Keep instructions and reference required by every run in `SKILL.md`.
 - Put heavy or conditional knowledge in `references/` behind a clear context pointer that says when to read it.
