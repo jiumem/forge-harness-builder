@@ -1,6 +1,14 @@
 # Harness Builder Plugin
 
-`harness-builder` 用于设计、评审和评估可预测的 Codex Harnesses 与 Skills。
+`harness-builder` 用于开发和评审可预测的 Codex Skills。
+
+当前正式能力：
+
+- `develop-skill`：从真实工作方法交付自包含、可移动的 Skill Package。
+- `review-skill`：评审已有 Skill，默认只读；用户明确授权时实施最小修订。
+- `writing-great-skills`：提供 Predictability、Invocation、信息层级和精简纪律等底层设计语言。
+
+`develop-skill` 只交付 Skill Package，不创建插件 Manifest、Marketplace，不安装或发布。通用 Agent Skill Eval Harness 已延期，不属于当前插件运行能力。
 
 第一版直接采用 Matt Pocock 开源的 [`writing-great-skills`](https://github.com/mattpocock/skills/tree/391a2701dd948f94f56a39f7533f8eea9a859c87/skills/productivity/writing-great-skills) 作为基线，固定上游 Commit 为 `391a2701dd948f94f56a39f7533f8eea9a859c87`。插件副本只将 User-invoked 元数据适配为 Codex `agents/openai.yaml`，Skill 正文与 `GLOSSARY.md` 保持上游内容。
 

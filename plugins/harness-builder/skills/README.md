@@ -2,6 +2,12 @@
 
 此目录用于正式发布的 Harness 创作与评估 Skills。
 
-第一版包含从 `mattpocock/skills` 原样复制的 `writing-great-skills`。它提供 Harness/Skill 设计的共享领域语言和原则，后续新增能力仍需经过提案裁决与 Eval。
+当前包含：
+
+- `develop-skill/`：开发自包含 Skill Package，并执行确定性结构验证。
+- `review-skill/`：评审和按明确授权修订已有 Skill。
+- `writing-great-skills/`：从 `mattpocock/skills` 导入的底层设计语言和原则。
+
+每个正式 Skill 只包含运行必需内容；不创建空资源目录或未来能力占位。`evaluate-skill` 已延期，不进入当前目录。
 
 上游来源、固定 Commit 与许可证见项目根目录 `THIRD_PARTY_NOTICES.md`。

@@ -9,19 +9,26 @@ Forge Harness Builder 是一个面向 Codex Harness 设计、验证与长期演�
 
 本仓库不承担软件工程专项交付。编码需求的澄清、Spec、Ticket、Coder、Reviewer 和修复循环仍属于独立的 Forgeloop 项目。
 
-第一版以 Matt Pocock 的公开 Skills 仓库为可运行基线：`harness-builder` 引入 `writing-great-skills`，`learning-harness` 引入 `teach`。完整原样快照保存在 `third_party/mattpocock-skills/`；插件副本仅将 Claude 的 User-invoked Frontmatter 转换为 Codex `agents/openai.yaml`，正文和上游参考文件保持不变。后续改造会在保留来源、许可证和差异记录的前提下独立演进。
+第一版以 Matt Pocock 的公开 Skills 仓库为可运行基线：`harness-builder` 引入 `writing-great-skills`，`learning-harness` 引入 `teach`。完整原样快照保存在 `third_party/mattpocock-skills/`；插件副本仅将 Claude 的 User-invoked Frontmatter 转换为 Codex `agents/openai.yaml`，正文和上游参考文件保持不变。
+
+在该基线之上，`harness-builder` 已开始提供 Forge 自有能力：`develop-skill` 从真实工作方法交付自包含 Skill Package，`review-skill` 评审并按明确授权优化已有 Skill。
 
 ## 当前状态
 
-当前已完成插件骨架、初始架构提案和两项上游 Skill 的第一版导入；尚未创建 Marketplace、安装记录或远程 GitHub 仓库。
+当前已完成插件骨架、两项上游 Skill 的第一版导入，以及 `develop-skill`、`review-skill` 的首期实现。通用 Agent Skill Eval Harness 已延期并记录在 [GitHub Issue #1](https://github.com/jiumem/forge-harness-builder/issues/1)；当前不创建 `evaluate-skill`。
 
 初始讨论稿见 [`docs/proposals/initial-architecture.md`](docs/proposals/initial-architecture.md)。
+生产方法融合与首期能力裁决见 [`docs/proposals/perplexity-agent-skills-integration.md`](docs/proposals/perplexity-agent-skills-integration.md)。
 
 ## 目录
 
 ```text
 plugins/
   harness-builder/
+    skills/
+      develop-skill/
+      review-skill/
+      writing-great-skills/
   learning-harness/
 tooling/
   scripts/

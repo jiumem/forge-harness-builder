@@ -1,6 +1,6 @@
 # Forge Harness Builder 初始架构提案
 
-状态：讨论稿；上游基线已导入  
+状态：历史讨论稿；首期能力范围已由 [`perplexity-agent-skills-integration.md`](perplexity-agent-skills-integration.md) 和 ADR-0001 更新  
 创建日期：2026-07-11  
 适用项目：`/Users/nuc8/project/forge-harness-builder`
 

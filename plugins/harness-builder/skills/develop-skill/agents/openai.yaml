@@ -1,0 +1,6 @@
+interface:
+  display_name: "开发 Skill Package"
+  short_description: "从真实工作方法开发自包含的 Codex Skill 文件 Package"
+  default_prompt: "使用 $develop-skill 将这个工作方法开发为自包含的 Codex Skill 文件 Package。"
+policy:
+  allow_implicit_invocation: false
