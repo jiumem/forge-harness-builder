@@ -5,7 +5,7 @@
 当前正式能力：
 
 - `develop-skill`：完整继承 `writing-great-skills` 的社区设计基础，按需读取 Perplexity 生产实践 Reference，并以精简流程从真实工作方法交付自包含、可移动的 Skill Package。
-- `review-skill`：评审已有 Skill，默认只读；用户明确授权时实施最小修订。
+- `review-skill`：以完整 Skill 质量模型评审已有 Package，默认只读；用户明确授权时实施最小修订。
 
 `develop-skill` 在系统临时目录中开发，并将最终 Package 交付到当前 Workspace；它不创建插件 Manifest、Marketplace，不安装或发布。通用 Agent Skill Eval Harness 已延期，不属于当前插件运行能力。
 

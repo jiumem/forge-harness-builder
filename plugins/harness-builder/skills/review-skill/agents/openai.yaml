@@ -1,6 +1,6 @@
 interface:
-  display_name: "评审 Skill"
-  short_description: "评审现有 Codex Skill 并定位可执行的设计问题"
-  default_prompt: "使用 $review-skill 评审这个现有 Codex Skill，并按优先级报告可定位的 Findings。"
+  display_name: "Review Skill"
+  short_description: "Review existing Skill Packages and report actionable findings"
+  default_prompt: "Use $review-skill to review this existing Skill Package and report evidence-backed findings by severity."
 policy:
   allow_implicit_invocation: true

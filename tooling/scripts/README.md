@@ -5,6 +5,7 @@
 当前脚本：
 
 - `test_develop_skill_foundation.py`：比较固定上游快照与 `develop-skill` 内嵌正文和 Glossary，并锁定英文运行 Package、精简 Forge 工作流与生产实践 Reference，防止运行契约静默漂移。
+- `test_review_skill_contract.py`：锁定 `review-skill` 的 `Load when...` 路由、默认只读与显式修订边界、英文运行 Package，以及完整 Skill 质量模型的评审覆盖。
 
 运行方式：
 

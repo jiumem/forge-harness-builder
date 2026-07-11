@@ -116,9 +116,22 @@ Package 必须能够整体移动，不得运行时依赖 `develop-skill`、兄�
 `review-skill` 保持独立入口，面向已经存在的 Skill：
 
 - 默认只读，输出可定位、可验证的 Findings。
-- 评审 Package、Invocation、信息层级、执行契约、完成条件和精简度。
+- 通过独立 `skill-review-practices.md` 将完整质量模型转换为评审 Lens，覆盖 Skill 必要性、Predictability、Invocation、生态边界、信息层级、资源角色、领域信号、Completion、Leading Words、Pruning、Gotchas、语言、运行时和证据等级。
 - 只有用户明确要求直接修改或应用修复时才写入文件。
 - 不承担从零开发，也不自动发布或操作 GitHub。
+
+最终结构为：
+
+```text
+review-skill/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+└── references/
+    └── skill-review-practices.md
+```
+
+主流程与运行 Package 使用英文。Review Reference 自包含评审所需标准，不运行时读取 `develop-skill`，也不复制其开发流程。评审输出只包含有证据、行为影响和最小修复方向的 Findings，不向用户返回形式化检查表。
 
 ## 7. 验证边界
 
@@ -140,7 +153,7 @@ Package 必须能够整体移动，不得运行时依赖 `develop-skill`、兄�
 - 中间工作区固定为系统临时目录，最终目录固定为当前 Workspace。
 - `develop-skill` 不包含自研脚手架或平台 Schema Validator。
 - 目标 Skill Package 自包含，且不会被自动安装、发布、提交或推送。
-- `review-skill` 保持默认只读和显式修订边界。
+- `review-skill` 使用英文运行 Package，保持默认只读和显式修订边界，并完整覆盖开发质量模型。
 - 通用 Agent Eval Harness 继续延期，不被包装成静态验证结果。
 
 ## 9. 来源与说明

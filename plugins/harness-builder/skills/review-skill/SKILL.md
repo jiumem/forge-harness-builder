@@ -1,97 +1,24 @@
 ---
 name: review-skill
-description: 评审现有 Codex Skill 或 SKILL.md，定位 Invocation、Package 完整性、信息层级、执行契约、完成条件和精简度问题；当用户明确要求直接修改或应用修复时实施最小修订。用于评审已有 Skill，不用于从零创建新 Skill、普通代码 Review 或通用文档润色。
+description: Load when the user asks to review, audit, critique, improve, or optimize an existing Skill or Skill Package. Do not load for creating a new Skill, ordinary code review, or general document editing.
 ---
 
 # Review Skill
 
-对已有 Skill 做证据驱动的评审。默认只读并输出可定位的 Findings；只有用户明确要求直接修改文件或应用修复时才写入目标文件。
+Read [Skill Review Practices](references/skill-review-practices.md) before assessing the target. Apply every relevant lens, but do not return a checklist; report only evidence-backed Findings that affect behavior, routing, safety, portability, or meaningful maintenance cost.
 
-## 1. 确认目标与模式
+## Workflow
 
-定位用户指定的 Skill 目录或 `SKILL.md`，读取 Package 内与行为相关的全部文件。忽略同仓库中无关代码和文档。
+1. Inspect the complete Skill Package and relevant Workspace context, not only `SKILL.md`. If the target does not exist or is not an existing Skill, report that it cannot be reviewed; do not create a replacement.
+2. Review read-only by default. Modify files only when the user explicitly asks to edit the Skill, apply fixes, or implement selected changes. Requests for findings, suggestions, or optimization ideas remain read-only.
+3. Use the authoritative Validator available in the current environment when it is safe and relevant. During a read-only review, do not execute target-owned scripts or commands; inspect their contracts and record behavioral validation limits.
+4. Report only issues supported by a precise file location, observable state, safe validation result, or missing required artifact. Do not turn preferences, generic praise, or hypothetical edge cases into Findings.
+5. When modification is authorized, apply the smallest effective change in the authoritative location, preserve unrelated work and attribution, run safe relevant validation, and recheck every Finding the change was meant to close.
 
-- 目标不存在或尚未形成 Skill Package：报告 `blocked`，建议使用 `develop-skill`，不替用户创建。
-- 用户只说评审、检查、分析或给建议：进入只读模式。
-- 用户明确要求直接修改文件、应用修复或落地已经选定的建议：进入修订模式。
-- “有哪些优化空间”“给出优化建议”“如何优化”等探索性请求保持只读。
-- 目标包含未提交或无关改动：保留它们；无法安全区分时停止写入并报告冲突。
+## Deliverable
 
-完成条件：目标范围、既有改动和只读/修订模式已经明确。
+Put Findings first and order them by severity. Each Finding must include a short title, exact location, failure mechanism, user or ecosystem impact, and smallest effective fix. If no actionable issue exists, say so and disclose what was not behaviorally validated.
 
-## 2. 建立事实
+After an authorized modification, report changed files, validation evidence, closed and remaining Findings, and important untested behavior.
 
-先检查 Package 的实际文件，而不是只读 `SKILL.md`：
-
-- Frontmatter、目录名与 `agents/openai.yaml`。
-- 所有 Context Pointers 的目标和读取条件。
-- `scripts/`、`references/`、`assets/` 的真实用途。
-- Package 外部依赖、兄弟目录依赖和断链。
-- 现有验证脚本及其结果。
-
-只读模式不执行目标 Package 自带的脚本或命令，避免 import 副作用、写入和外部访问。可以运行由当前环境提供、行为边界已知且不读取目标可执行代码的外部静态 Validator；否则只记录目标验证命令的存在和适用条件。修订模式也应先检查验证命令的写入与外部副作用，再决定是否运行。验证失败是证据，不自动等同于设计根因。
-
-完成条件：每个 Finding 都能追溯到具体文件、行、运行结果或缺失状态。
-
-## 3. 按固定维度评审
-
-### Package 完整性
-
-检查 Package 被整体复制后能否独立工作；必需文件是否存在；名称、元数据、链接和资源是否一致；是否存在空目录、占位内容、无声明外部依赖或 Package 外运行时路径。
-
-### Invocation
-
-先判定 Skill 是 Model-invoked 还是 User-invoked，再检查：
-
-- Description 是否表达真实用户意图和加载条件。
-- 独立 Branch 是否都有触发表达，相邻请求是否保持在边界外。
-- Model-invoked Skill 是否值得持续 Context Load。
-- User-invoked Skill 的名称、界面和默认 Prompt 是否足够可识别。
-- Description、`agents/openai.yaml` 和正文是否表达同一 Invocation 契约。
-
-### 信息层级
-
-检查所有路径必需的步骤是否留在 `SKILL.md`；条件性 Reference 是否由清晰指针加载；概念定义、规则和例外是否共置；是否存在深层导航、弱指针、重复真理源或无用途资源。
-
-### 执行契约
-
-检查入口、主路径、用户/Agent 权限、写入范围和状态转换。按相关性覆盖空输入、目标不存在、权限不足、冲突、取消、重试、部分失败、恢复和既有改动保护。不要为与 Skill 无关的状态制造规则。
-
-### 完成与精简
-
-检查每个主要阶段是否有可观察的 Completion Criterion；最终用户是否知道当前状态和下一步；是否存在 Premature Completion 风险。逐句检查 Relevance、No-op、Duplication、Sediment、Sprawl 和只描述禁止行为却不给目标行为的规则。
-
-完成条件：五个维度全部检查，任何未检查维度都有明确的不适用理由。
-
-## 4. 输出 Findings
-
-按影响排序，只报告能够改变行为、边界或维护成本的问题：
-
-- `P0`：导致数据破坏、安全事故或整个 Skill 不可用。
-- `P1`：破坏核心用户路径、Invocation 边界或主要完成条件。
-- `P2`：造成重要边缘失败、明显不确定性或维护风险。
-- `P3`：不阻塞交付但值得处理的局部改进。
-
-每条 Finding 必须包含：
-
-1. 简短标题和优先级。
-2. 精确文件与最小行范围。
-3. 可复现的机制或证据。
-4. 对用户或相邻 Skills 的影响。
-5. 最小有效修复方向。
-
-不要把偏好、泛泛表扬和缺乏行为影响的措辞建议列为 Finding。没有发现时明确写“未发现阻塞或行为问题”，并说明仍未覆盖的验证边界。
-
-完成条件：报告足以让未参与评审的人定位、理解和验证每个问题。
-
-## 5. 显式修订分支
-
-仅在用户已经授权修改时执行：
-
-1. 先确定根因是局部措辞、重复真理源、弱状态模型还是跨文件结构问题。
-2. 在唯一权威位置实施最小修复，保留无关改动和第三方归属。
-3. 同步受影响的 `agents/openai.yaml`、Context Pointers 和确定性脚本。
-4. 运行目标 Package 的静态验证和与改动直接相关的检查。
-5. 重新评审原 Finding；未关闭的问题保持开放，不以“代码已运行”代替验证。
-
-最终报告修改文件、验证证据、剩余风险和是否达到用户要求。不要自动发布、安装、提交或推送。
+Do not install, publish, commit, or push the reviewed Skill automatically.
