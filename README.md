@@ -20,6 +20,23 @@ Forge Harness Builder 是一个面向 Codex Harness 设计、验证与长期演�
 初始讨论稿见 [`docs/proposals/initial-architecture.md`](docs/proposals/initial-architecture.md)。
 生产方法融合与首期能力裁决见 [`docs/proposals/perplexity-agent-skills-integration.md`](docs/proposals/perplexity-agent-skills-integration.md)。
 
+## 安装
+
+两个插件可以独立安装。首个仓库版本发布后，先将固定版本的 Marketplace 加入 Codex：
+
+```bash
+codex plugin marketplace add jiumem/forge-harness-builder --ref v0.2.0
+```
+
+再安装需要的插件：
+
+```bash
+codex plugin add harness-builder@forge-harness-builder
+codex plugin add learning-harness@forge-harness-builder
+```
+
+安装后请新建 Codex 任务，使新 Skills 在干净上下文中加载。可以使用 `$develop-skill`、`$review-skill` 或 `$teach` 显式进入对应能力。
+
 ## 目录
 
 ```text
